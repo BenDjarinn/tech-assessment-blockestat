@@ -33,7 +33,10 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
+    // `suppressHydrationWarning` covers the `data-be-theme` attribute that the
+    // theme script sets on <html> before React hydrates. It applies to this
+    // element's own attributes only, not to any of its children.
+    <html lang="en" suppressHydrationWarning>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-surface-base min-h-screen pt-[68px]`}
       >
