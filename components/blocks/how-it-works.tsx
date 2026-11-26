@@ -34,7 +34,7 @@ export function HowItWorks() {
           title={
             <>
               Your path to{' '}
-              <span className="font-display italic font-medium text-brand">fractional</span> real
+              <span className="font-display italic font-medium text-brand-accent">fractional</span> real
               estate
             </>
           }
@@ -45,14 +45,14 @@ export function HowItWorks() {
           {steps.map((step) => (
             <article
               key={step.title}
-              className="group rounded-2xl bg-white/[0.025] p-8 transition-colors hover:bg-white/[0.045]"
+              className="group rounded-2xl bg-surface-card p-8 transition-colors hover:bg-surface-card-hover"
             >
-              <step.icon className="h-10 w-10 text-brand" strokeWidth={1.5} aria-hidden="true" />
-              <h3 className="mt-7 text-xl font-semibold text-white">{step.title}</h3>
-              <p className="mt-3 text-[14px] leading-relaxed text-gray-400">{step.description}</p>
+              <step.icon className="h-10 w-10 text-brand-accent" strokeWidth={1.5} aria-hidden="true" />
+              <h3 className="mt-7 text-xl font-semibold text-content-primary">{step.title}</h3>
+              <p className="mt-3 text-[14px] leading-relaxed text-content-secondary">{step.description}</p>
               <Link
                 href={step.href}
-                className="mt-7 inline-flex items-center gap-3 text-sm font-semibold text-brand transition-colors hover:text-brand-soft"
+                className="mt-7 inline-flex items-center gap-3 text-sm font-semibold text-brand-accent transition-colors hover:text-brand-accent-hover"
               >
                 Learn More
                 <span

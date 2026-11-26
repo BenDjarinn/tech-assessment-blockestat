@@ -1,4 +1,5 @@
 import type { Config } from 'tailwindcss'
+import plugin from 'tailwindcss/plugin'
 import animate from 'tailwindcss-animate'
 
 export default {
@@ -51,20 +52,47 @@ export default {
           '4': 'hsl(var(--chart-4))',
           '5': 'hsl(var(--chart-5))',
         },
-        // BlockEstate brand tokens
+        // BlockEstate brand tokens — fixed hues, identical in both themes.
         brand: {
           DEFAULT: '#3B82F6',
           hover: '#2563EB',
           soft: '#60A5FA',
           deep: '#1D4ED8',
+          // Theme-aware brand accent: stays readable on a light surface.
+          accent: 'hsl(var(--brand-accent))',
+          'accent-hover': 'hsl(var(--brand-accent-hover))',
         },
         success: {
           DEFAULT: '#10B981',
+          // Theme-aware pairing for the "ROI" style pills.
+          fg: 'hsl(var(--success-fg))',
+          surface: 'hsl(var(--success-surface) / var(--success-surface-opacity))',
         },
-        // Surface tones (page backgrounds)
+        /**
+         * Theme-aware semantic tokens.
+         *
+         * Their `:root` values reproduce the site's original dark palette
+         * exactly, so every page renders unchanged. The light values are
+         * applied only within `[data-theme-scope]` (see app/globals.css).
+         */
         surface: {
-          base: '#0B1120',
-          elevated: '#0E172A',
+          base: 'hsl(var(--surface-base) / <alpha-value>)',
+          elevated: 'hsl(var(--surface-elevated) / <alpha-value>)',
+          card: 'hsl(var(--surface-card) / var(--surface-card-opacity))',
+          'card-hover': 'hsl(var(--surface-card-hover) / var(--surface-card-hover-opacity))',
+          // Fixed deep navy for media scrims that must stay dark in both themes.
+          deep: '#0B1120',
+        },
+        content: {
+          primary: 'hsl(var(--content-primary) / <alpha-value>)',
+          secondary: 'hsl(var(--content-secondary) / <alpha-value>)',
+          muted: 'hsl(var(--content-muted) / <alpha-value>)',
+        },
+        line: {
+          DEFAULT: 'hsl(var(--line) / var(--line-opacity))',
+          soft: 'hsl(var(--line) / var(--line-soft-opacity))',
+          strong: 'hsl(var(--line) / var(--line-strong-opacity))',
+          track: 'hsl(var(--line) / var(--line-track-opacity))',
         },
       },
       fontFamily: {
@@ -77,5 +105,13 @@ export default {
       },
     },
   },
-  plugins: [animate],
+  plugins: [
+    animate,
+    // `theme-light:` / `theme-dark:` variants, driven by the attribute the
+    // pre-hydration script writes on <html>.
+    plugin(({ addVariant }) => {
+      addVariant('theme-light', 'html[data-be-theme="light"] &')
+      addVariant('theme-dark', 'html[data-be-theme="dark"] &')
+    }),
+  ],
 } satisfies Config

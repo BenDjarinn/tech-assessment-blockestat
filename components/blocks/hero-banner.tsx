@@ -62,9 +62,9 @@ export function HeroBanner() {
           sizes="100vw"
           className="object-cover object-center"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-surface-base/30 via-surface-base/45 to-surface-base" />
-        <div className="absolute inset-0 bg-gradient-to-r from-surface-base/60 via-surface-base/15 to-transparent" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,transparent_35%,theme(colors.surface.base)_92%)]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-surface-deep/30 via-surface-deep/45 to-surface-deep" />
+        <div className="absolute inset-0 bg-gradient-to-r from-surface-deep/60 via-surface-deep/15 to-transparent" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,transparent_35%,theme(colors.surface.deep)_92%)]" />
       </div>
 
       <div className="mx-auto flex min-h-[78vh] w-full max-w-[92rem] flex-col px-6 pb-10 sm:px-10 lg:px-14 xl:px-20">

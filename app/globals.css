@@ -135,3 +135,70 @@ body {
   position: relative;
   margin-left: var(--slide-spacing);
 }
+
+/* ---------------------------------------------------------------------------
+   Theme-aware semantic tokens (see tailwind.config.ts)
+
+   The `:root` values below are the exact colours the site has always used, so
+   every page keeps its current appearance. The light palette is applied only
+   inside `[data-theme-scope]`, which only the home page renders — and only
+   while <html> carries data-be-theme="light".
+   --------------------------------------------------------------------------- */
+@layer base {
+  :root {
+    /* Surfaces */
+    --surface-base: 222.9 48.8% 8.4%; /* #0B1120 */
+    --surface-elevated: 220.7 50% 11%; /* #0E172A */
+    --surface-card: 0 0% 100%;
+    --surface-card-opacity: 0.03;
+    --surface-card-hover: 0 0% 100%;
+    --surface-card-hover-opacity: 0.05;
+
+    /* Text */
+    --content-primary: 0 0% 100%; /* white */
+    --content-secondary: 217.9 10.6% 64.9%; /* gray-400 */
+    --content-muted: 220 8.9% 46.1%; /* gray-500 */
+
+    /* Hairlines, dividers and tracks */
+    --line: 0 0% 100%;
+    --line-opacity: 0.1;
+    --line-soft-opacity: 0.07;
+    --line-strong-opacity: 0.15;
+    --line-track-opacity: 0.06;
+
+    /* Accents */
+    --brand-accent: 217.2 91.2% 59.8%; /* #3B82F6 */
+    --brand-accent-hover: 213.1 93.9% 67.8%; /* #60A5FA */
+    --success-fg: 156.2 71.6% 66.9%; /* emerald-300 */
+    --success-surface: 160.1 84.1% 39.4%; /* #10B981 */
+    --success-surface-opacity: 0.12;
+  }
+
+  html[data-be-theme='light'] [data-theme-scope] {
+    /* Surfaces */
+    --surface-base: 210 40% 98%; /* slate-50 */
+    --surface-elevated: 210 40% 96.1%; /* slate-100 */
+    --surface-card: 0 0% 100%;
+    --surface-card-opacity: 1;
+    --surface-card-hover: 210 40% 96.1%;
+    --surface-card-hover-opacity: 1;
+
+    /* Text */
+    --content-primary: 222.9 48.8% 8.4%; /* #0B1120 */
+    --content-secondary: 215.3 19.3% 34.5%; /* slate-600 */
+    --content-muted: 215.4 16.3% 46.9%; /* slate-500 */
+
+    /* Hairlines, dividers and tracks */
+    --line: 222.2 47.4% 11.2%;
+    --line-opacity: 0.12;
+    --line-soft-opacity: 0.09;
+    --line-strong-opacity: 0.2;
+    --line-track-opacity: 0.1;
+
+    /* Accents */
+    --brand-accent: 224.3 76.3% 48%; /* #1D4ED8 */
+    --brand-accent-hover: 225.9 70.7% 40.2%; /* #1E40AF */
+    --success-fg: 162.9 93.5% 24.3%; /* emerald-700 */
+    --success-surface-opacity: 0.14;
+  }
+}
